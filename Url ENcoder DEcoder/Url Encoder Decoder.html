@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Encoder & Decoder</title>
+  <style>
+    /* ---------- Global Reset ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top left, #0a0a0a, #111, #1a1a1a);
+      color: #eaeaea;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      text-align: center;
+      color: #00ffb3;
+      margin-top: 1rem;
+      letter-spacing: 1px;
+    }
+
+    p.description {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #aaa;
+      margin: 0.8rem 0 2rem;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    /* ---------- Tool Container ---------- */
+    #tool {
+      width: 90%;
+      max-width: 850px;
+      background: rgba(30, 30, 30, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 0 30px rgba(0, 255, 179, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      margin-bottom: 1.5rem;
+      background: #222;
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      transition: 0.3s ease;
+    }
+
+    textarea:focus {
+      box-shadow: 0 0 8px #00ffb3;
+    }
+
+    /* ---------- Buttons ---------- */
+    .button-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: #000;
+      transition: 0.3s ease;
+    }
+
+    .encode-btn {
+      background: #00ffb3;
+      color: #000;
+    }
+
+    .decode-btn {
+      background: #ffd93d;
+      color: #111;
+    }
+
+    .copy-btn {
+      background: #ff6b6b;
+      color: #fff;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: #00ffb3;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+
+    /* ---------- Info Section ---------- */
+    #about,
+    #details {
+      width: 90%;
+      max-width: 850px;
+      background: #161616;
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 0 25px rgba(0, 255, 179, 0.08);
+      line-height: 1.6;
+    }
+
+    .info-card h2 {
+      font-size: 1.8rem;
+      color: #00ffb3;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .info-card h3 {
+      color: #ffd93d;
+      margin-top: 1.5rem;
+    }
+
+    .info-card p {
+      color: #ccc;
+      margin-top: 0.5rem;
+    }
+
+    .info-card pre {
+      background: #1f1f1f;
+      border-radius: 10px;
+      padding: 0.8rem;
+      overflow-x: auto;
+      color: #00ffb3;
+      font-family: "Consolas", monospace;
+      margin-top: 1rem;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      #tool {
+        padding: 1.5rem;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .button-group {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌐 URL Encoder & Decoder</h1>
+  <p class="description">
+    Encode or decode URLs instantly with a clean, dark, and modern interface.  
+    Built using <b>HTML, CSS, and JavaScript</b>.
+  </p>
+
+  <section id="tool">
+    <textarea id="input" placeholder="Enter your URL or text here..."></textarea>
+
+    <div class="button-group">
+      <button class="encode-btn" onclick="encodeURL()">Encode</button>
+      <button class="decode-btn" onclick="decodeURL()">Decode</button>
+      <button class="copy-btn" onclick="copyResult()">Copy Result</button>
+    </div>
+
+    <textarea id="output" placeholder="Your result will appear here..." readonly></textarea>
+
+    
+  </section>
+
+  <section id="about">
+    <div class="info-card">
+      <h2>🔍 About This Tool</h2>
+      <p>
+        This <b>URL Encoder & Decoder</b> helps you safely convert special characters in text or links into
+        URL-safe formats (encoding) and back to human-readable form (decoding).
+      </p>
+      <h3>✨ Features</h3>
+      <ul>
+        <li>Instant client-side encoding/decoding</li>
+        <li>Modern dark theme & responsive layout</li>
+        <li>UTF-8 character support</li>
+        <li>No data stored or sent to any server</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="info-card">
+      <h2>⚙ Details of URL Encoding</h2>
+      <p>Characters in URLs are divided as <b>reserved</b> or <b>unreserved</b>:</p>
+      <pre>Reserved: ! * ' ( ) ; : @ & = + $ , / ? # [ ]</pre>
+      <pre>Unreserved: A–Z, a–z, 0–9, - _ . ~</pre>
+      <p>Reserved characters are percent-encoded using <code>%XY</code> where XY is their ASCII hex code.</p>
+      <p>Example: <code>/</code> → <code>%2F</code>, <code>space</code> → <code>%20</code></p>
+    </div>
+  </section>
+
+  <script>
+    function encodeURL() {
+      const input = document.getElementById("input").value.trim();
+      const output = document.getElementById("output");
+      if (input) {
+        output.value = encodeURIComponent(input);
+      } else {
+        alert("Please enter some text to encode.");
+      }
+    }
+
+    function decodeURL() {
+      const input = document.getElementById("input").value.trim();
+      const output = document.getElementById("output");
+      try {
+        output.value = decodeURIComponent(input);
+      } catch {
+        alert("Invalid input for decoding!");
+      }
+    }
+
+    function copyResult() {
+      const output = document.getElementById("output");
+      if (!output.value.trim()) {
+        alert("Nothing to copy!");
+        return;
+      }
+      navigator.clipboard.writeText(output.value);
+      alert("Copied to clipboard!");
+    }
+  </script>
+  <!-- Footer -->
+   
+   <div class="footer">
+      <a href="#about">About</a> |
+      <a href="#details">Details</a> |
+      <a href="#privacy">Privacy</a>
+      <p>&copy; 2025 | Designed by <strong>Hetvi Makaasana</strong></p>
+    </div>
+</body>
+</html>
